@@ -1,0 +1,8 @@
+# LLM tutoring pipeline — runtime dependencies (OpenRouter build)
+openai>=1.30
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+seaborn>=0.13      # optional: only the E4 two-stage figure uses it (has a matplotlib fallback)
+typing_extensions>=4.13   # pydantic_core (via openai) needs Sentinel, added in 4.13; forces upgrade of the env's older copy

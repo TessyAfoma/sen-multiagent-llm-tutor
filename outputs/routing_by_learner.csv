@@ -1,0 +1,4 @@
+learner_type,RL_mean_reward,heuristic_mean_reward,difference
+asd,0.3906,0.3934,-0.0028
+dyslexia,0.3751,0.373,0.0021
+adhd,0.3615,0.3657,-0.0042

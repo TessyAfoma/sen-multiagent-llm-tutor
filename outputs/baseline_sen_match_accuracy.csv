@@ -1,0 +1,4 @@
+learner_type,n_total_episodes,n_sen_strategy_selected,sen_selection_rate_pct,n_correct_match,match_accuracy_pct
+asd,50,31,62.0,31,100.0
+dyslexia,50,35,70.0,35,100.0
+adhd,50,32,64.0,32,100.0

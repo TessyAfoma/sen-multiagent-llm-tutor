@@ -1,0 +1,4 @@
+learner_type,n,mean_compliance,compliance_rate_pct
+adhd,50,0.5942,64.0
+asd,50,0.8579,90.0
+dyslexia,50,0.594,76.0

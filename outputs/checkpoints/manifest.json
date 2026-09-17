@@ -1,0 +1,104 @@
+{
+  "cell57_smoke_test": {
+    "saved_at": "2026-08-07T13:14:45.916512+00:00",
+    "object_type": "dict",
+    "label": "Verification-only test object",
+    "file_size_bytes": 86
+  },
+  "rl_run_results": {
+    "saved_at": "2026-08-07T13:59:39.394246+00:00",
+    "object_type": "list",
+    "label": "150-episode RL run, seed=42",
+    "file_size_bytes": 136259
+  },
+  "rl_run_q_table": {
+    "saved_at": "2026-08-07T13:59:39.411425+00:00",
+    "object_type": "QLearningTable",
+    "label": "Final Q_TABLE after the 150-episode RL run",
+    "file_size_bytes": 5678
+  },
+  "baseline_run_results": {
+    "saved_at": "2026-08-07T14:27:00.314209+00:00",
+    "object_type": "list",
+    "label": "150-episode heuristic baseline, seed=42",
+    "file_size_bytes": 134824
+  },
+  "noise_clean_condition": {
+    "saved_at": "2026-08-07T14:39:55.936722+00:00",
+    "object_type": "dict",
+    "label": "noise_clean_condition: 30/30 episodes, 0 failures (in progress)",
+    "file_size_bytes": 8326
+  },
+  "noise_noisy_condition": {
+    "saved_at": "2026-08-07T14:45:41.370139+00:00",
+    "object_type": "dict",
+    "label": "noise_noisy_condition: 30/30 episodes, 0 failures (in progress)",
+    "file_size_bytes": 8326
+  },
+  "e1_generic_only_150ep": {
+    "saved_at": "2026-08-07T17:02:49.687862+00:00",
+    "object_type": "dict",
+    "label": "e1_generic_only_150ep: 150 episodes, seed=42",
+    "file_size_bytes": 27627
+  },
+  "e4_multidimensional_150ep": {
+    "saved_at": "2026-08-08T09:09:41.287177+00:00",
+    "object_type": "dict",
+    "label": "e4_multidimensional_150ep: 150 episodes, seed=42",
+    "file_size_bytes": 27616
+  },
+  "e4_stage_scalar_policy_150ep": {
+    "saved_at": "2026-08-08T09:45:24.620187+00:00",
+    "object_type": "dict",
+    "label": "e4_stage_scalar_policy_150ep: 150 episodes, seed=42",
+    "file_size_bytes": 27645
+  },
+  "e4_stage2_eval_30sess": {
+    "saved_at": "2026-08-08T11:04:57.941931+00:00",
+    "object_type": "dict",
+    "label": "e4_stage2_eval_30sess: 30/30 sessions",
+    "file_size_bytes": 5330
+  },
+  "sweep_full_reward_30ep": {
+    "saved_at": "2026-08-08T11:22:25.552444+00:00",
+    "object_type": "dict",
+    "label": "sweep_full_reward_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11090
+  },
+  "sweep_without_learning_gain_30ep": {
+    "saved_at": "2026-08-08T11:34:50.755316+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_learning_gain_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11101
+  },
+  "sweep_without_cognitive_load_30ep": {
+    "saved_at": "2026-08-08T11:46:37.758524+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_cognitive_load_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11088
+  },
+  "sweep_without_scaffolding_30ep": {
+    "saved_at": "2026-08-08T11:57:37.582133+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_scaffolding_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11093
+  },
+  "sweep_without_zpd_30ep": {
+    "saved_at": "2026-08-08T12:04:48.354257+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_zpd_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11097
+  },
+  "sweep_without_engagement_30ep": {
+    "saved_at": "2026-08-08T12:12:39.810478+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_engagement_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11088
+  },
+  "sweep_without_sen_compliance_30ep": {
+    "saved_at": "2026-08-08T12:18:45.577719+00:00",
+    "object_type": "dict",
+    "label": "sweep_without_sen_compliance_30ep: 30 episodes, seed=42",
+    "file_size_bytes": 11090
+  }
+}
