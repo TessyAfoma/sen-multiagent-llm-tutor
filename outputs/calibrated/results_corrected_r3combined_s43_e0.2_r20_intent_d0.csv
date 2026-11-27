@@ -1,0 +1,9 @@
+group,n,metric,rl,heuristic,delta,p,r,ci95,sig,experiment,multidim,scalar,seed
+asd,30,reward,0.4602,0.4517,0.0085,0.2801,0.23,"[-0.187, +0.630]",False,E2_reward,,,43
+dyslexia,30,reward,0.438,0.438,0.0,,0.0,"[+0.000, +0.000]",False,E2_reward,,,43
+adhd,30,reward,0.4307,0.4307,0.0,,0.0,"[+0.000, +0.000]",False,E2_reward,,,43
+ALL,90,reward,0.443,0.4402,0.0028,0.2712,0.23,"[-0.175, +0.629]",False,E2_reward,,,43
+asd,30,learning_gain,,,-0.0001,0.5067,0.209,"[-0.417, +0.867]",False,E4_learning_gain,0.0271,0.0272,43
+dyslexia,30,learning_gain,,,-0.0012,0.2334,-0.472,"[-1.000, +0.381]",False,E4_learning_gain,0.0262,0.0274,43
+adhd,30,learning_gain,,,0.0,,0.0,"[+0.000, +0.000]",False,E4_learning_gain,0.0265,0.0265,43
+ALL,90,learning_gain,,,-0.0004,0.7544,-0.078,"[-0.550, +0.453]",False,E4_learning_gain,0.0266,0.0271,43

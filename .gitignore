@@ -18,3 +18,8 @@ __pycache__/
 *.bak
 *.bak_*
 _backup*/
+
+# Internal working drafts and superseded results (not part of the published analysis)
+*_writeup_draft.md
+outputs/calibrated/_superseded/
+outputs/calibrated/_superseded_lr0052/

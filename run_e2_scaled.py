@@ -1,36 +1,44 @@
 #!/usr/bin/env python3
 """
-Scaled, disconnect-safe RL-vs-heuristic training (Experiment E2).
+Scale-sensitivity run for Experiment E2 (Section 3.4 of the paper).
 
-WHY THIS EXISTS
----------------
-The notebook default trains the Q-learning router for only 150 episodes, but the
-state-action space has 189 cells and the router only trusts a cell after it has
-been visited a few times. At 150 episodes the gate is almost never reached
-(~5% of cells), so the learned router is barely engaged and E2/E5 largely compare
-the heuristic with itself — the "under-training" limitation.
+What it does
+------------
+Trains the Q-learning router and the heuristic baseline for 350 episodes per
+learner type (1,050 episodes per condition, seven times the 150-episode main
+run) and reports how many state-action cells pass the confidence gate. This
+tests whether the E2 null result is simply an effect of too little training.
 
-This script trains for many more episodes so the gate is actually reached across
-most of the space, giving a FAIR test of RL routing. It is RESUMABLE: if the run
-is interrupted (dropped connection, killed job), just run it again and it
-continues from the last checkpoint — it never repeats completed episodes.
+Settings that match the reported run
+------------------------------------
+* Confidence gate of 3 visits (``GATE`` below). The main run uses the
+  pipeline default of 5; the scale-sensitivity run used 3, so the gate is
+  passed explicitly here rather than taken from ``sen_pipeline``.
+* Seed 42 (``sen_pipeline.GLOBAL_SEED``).
 
-HOW TO RUN IT (on Viper, so a browser disconnect cannot kill it)
-----------------------------------------------------------------
-    export OPENROUTER_API_KEY='sk-or-...'
-    nohup python run_e2_scaled.py > train.log 2>&1 &
+Outputs
+-------
+Checkpoints are saved under names ending in ``_1050ep`` so that this run can
+never overwrite the 150-episode checkpoints used by Notebooks 03 and 04:
 
-Watch progress any time (safe to close the browser afterwards):
-    tail -f train.log
+    rl_run_results_1050ep, rl_run_q_table_1050ep, baseline_run_results_1050ep
 
-If it stops for any reason, just run the same nohup line again — it resumes.
-When it prints "=== DONE ===", open Notebooks 3 and 4 and re-run them; they will
-load the checkpoints this script produced and regenerate all analysis/figures.
+Notebook 05 reads these names.
 
-THE ONE NUMBER TO CHECK
------------------------
-At the end it prints "Cells past gate : X / 189 = Y%". Success = Y rises well
-above the old ~5% (target ~60%+). If it does, the under-training is fixed.
+Data availability
+-----------------
+The checkpoints from the reported run were not retained. Notebook 05 keeps
+the outputs recorded when that run was analysed. Re-running this script
+needs an OpenRouter key and will not reproduce those numbers exactly,
+because the API takes no seed and replies are sampled at temperature 0.7.
+
+Usage
+-----
+    export OPENROUTER_API_KEY=...      # or put it in .env
+    python run_e2_scaled.py            # N_PER_TYPE=350 by default
+
+The run takes about 1-2 hours and costs under GBP 2 with the default model.
+It is not resumable: if it is interrupted, start it again.
 """
 
 import os
@@ -38,86 +46,88 @@ import sys
 
 import sen_pipeline as sp
 
-# ======================================================================
-# Scale parameter for the extended routing run.
-# 350 per learner type = 1,050 episodes per condition (7x the 150-episode run).
-# Raise it if coverage (printed at the end) is still below target.
-# ======================================================================
 EPISODES_PER_TYPE = int(os.environ.get("N_PER_TYPE", "350"))
+GATE = 3                      # confidence gate used in the reported run
 SEED = sp.GLOBAL_SEED
+SUFFIX = "_1050ep" if EPISODES_PER_TYPE == 350 else f"_{EPISODES_PER_TYPE * 3}ep"
 
 
-def coverage(q_table):
-    """Return (confident_cells, total_cells, states_visited)."""
+def coverage(q_table, gate=GATE):
+    """Count how much of the state-action space the trained router can use.
+
+    Parameters
+    ----------
+    q_table : sen_pipeline.QLearningTable
+        The Q-table after training.
+    gate : int
+        Minimum visit count for a cell to count as "past the gate".
+
+    Returns
+    -------
+    tuple[int, int, int]
+        (cells past the gate, total cells, states visited at least once).
+    """
     states = list(sp.enumerate_all_states())
     actions = list(sp.ACTION_SPACE)
-    total = len(states) * len(actions)
-    confident = sum(
-        1 for s in states for a in actions
-        if q_table.get_visit_count(s, a) >= sp.MIN_VISITS_FOR_CONFIDENCE
+    confident = sum(1 for s in states for a in actions
+                    if q_table.get_visit_count(s, a) >= gate)
+    visited = sum(1 for s in states
+                  if any(q_table.get_visit_count(s, a) > 0 for a in actions))
+    return confident, len(states) * len(actions), visited
+
+
+def train(confidence_threshold):
+    """Run one condition from a fresh Q-table.
+
+    Parameters
+    ----------
+    confidence_threshold : int
+        Visits a cell needs before the router trusts its learned value.
+        A very large value disables the learned policy (heuristic baseline).
+
+    Returns
+    -------
+    tuple[list, list, sen_pipeline.QLearningTable]
+        Episode results, failed episodes, and the trained Q-table.
+    """
+    q = sp.QLearningTable()
+    q.initialise_all_entries(sp.enumerate_all_states(), sp.ACTION_SPACE)
+    results, failures = sp.run_simulation(
+        episodes_per_learner_type=EPISODES_PER_TYPE,
+        seed=SEED,
+        q_table=q,
+        confidence_threshold=confidence_threshold,
+        checkpoint_filename=f"phase10_scaled{SUFFIX}_checkpoint.csv",
     )
-    states_visited = sum(
-        1 for s in states if any(q_table.get_visit_count(s, a) > 0 for a in actions)
-    )
-    return confident, total, states_visited
+    return results, failures, q
 
 
 def main():
-    if not os.environ.get("OPENROUTER_API_KEY"):
-        sys.exit("ERROR: set your key first —  export OPENROUTER_API_KEY='sk-or-...'")
+    """Train both conditions, save checkpoints, and print the coverage check."""
+    sp.bootstrap()
 
-    sp.bootstrap()  # builds the OpenRouter client + runtime state
-    total = EPISODES_PER_TYPE * 3
-    print(f"=== Scaled E2 training ===")
-    print(f"episodes/condition : {total} ({EPISODES_PER_TYPE} per learner type)")
-    print(f"confidence gate    : {sp.MIN_VISITS_FOR_CONFIDENCE} visits")
-    print(f"seed               : {SEED}")
-    print("Resumable: re-run this script if interrupted; it continues.\n")
+    n = EPISODES_PER_TYPE * 3
+    print(f"=== Scale-sensitivity run: {n} episodes/condition, gate {GATE}, seed {SEED} ===")
 
-    # --- 1/2: RL router (learned policy), resumable -------------------
-    print("[1/2] Training the RL router ...")
-    q_rl = sp.QLearningTable()
-    q_rl.initialise_all_entries(sp.enumerate_all_states(), sp.ACTION_SPACE)
-    rl_results, rl_failures = sp.run_simulation(
-        episodes_per_learner_type=EPISODES_PER_TYPE,
-        seed=SEED,
-        q_table=q_rl,
-        resume_checkpoint="rl_run_progress",
-    )
-    # The authoritative Q-table (correct even after a resume) lives in the
-    # progress checkpoint; use it for the final saved artifacts.
-    q_rl_final = sp.load_checkpoint("rl_run_progress")["q_table"]
-    sp.save_checkpoint("rl_run_results", rl_results,
-                       label=f"{len(rl_results)}-episode scaled RL run (seed {SEED})")
-    sp.save_checkpoint("rl_run_q_table", q_rl_final,
-                       label="Final Q-table, scaled RL run")
-    sp.set_runtime(Q_TABLE=q_rl_final)
+    print("[1/2] RL router ...")
+    rl_results, rl_fail, q_rl = train(GATE)
+    sp.save_checkpoint(f"rl_run_results{SUFFIX}", rl_results,
+                       label=f"{len(rl_results)}-episode scale-sensitivity RL run (gate {GATE}, seed {SEED})")
+    sp.save_checkpoint(f"rl_run_q_table{SUFFIX}", q_rl,
+                       label="Final Q-table, scale-sensitivity RL run")
 
-    # --- 2/2: Heuristic baseline (RL disabled via huge gate), resumable
-    print("\n[2/2] Training the heuristic baseline ...")
-    q_bl = sp.QLearningTable()
-    q_bl.initialise_all_entries(sp.enumerate_all_states(), sp.ACTION_SPACE)
-    bl_results, bl_failures = sp.run_simulation(
-        episodes_per_learner_type=EPISODES_PER_TYPE,
-        seed=SEED,
-        q_table=q_bl,
-        confidence_threshold=10 ** 9,  # forces heuristic on every decision
-        resume_checkpoint="baseline_run_progress",
-    )
-    sp.save_checkpoint("baseline_run_results", bl_results,
-                       label=f"{len(bl_results)}-episode scaled baseline (seed {SEED})")
+    print("[2/2] Heuristic baseline ...")
+    bl_results, bl_fail, _ = train(10 ** 9)   # learned policy never trusted
+    sp.save_checkpoint(f"baseline_run_results{SUFFIX}", bl_results,
+                       label=f"{len(bl_results)}-episode scale-sensitivity baseline (seed {SEED})")
 
-    # --- Coverage report: the success metric -------------------------
-    confident, cells_total, states_visited = coverage(q_rl_final)
+    confident, total, visited = coverage(q_rl)
     print("\n=== DONE ===")
-    print(f"RL episodes        : {len(rl_results)} completed, {len(rl_failures)} failed")
-    print(f"Baseline episodes  : {len(bl_results)} completed, {len(bl_failures)} failed")
-    print(f"Cells past gate    : {confident} / {cells_total} = "
-          f"{100 * confident / cells_total:.1f}%   (was ~5% at 150 episodes)")
-    print(f"States visited     : {states_visited} / 27")
-    print("Saved checkpoints  : rl_run_results, rl_run_q_table, baseline_run_results")
-    print("\nNext: open Notebooks 3 and 4 and re-run them to regenerate the analysis.")
-    print("If 'Cells past gate' is still low, raise EPISODES_PER_TYPE and re-run.")
+    print(f"RL episodes       : {len(rl_results)} completed, {len(rl_fail)} failed")
+    print(f"Baseline episodes : {len(bl_results)} completed, {len(bl_fail)} failed")
+    print(f"Cells past gate   : {confident} / {total} = {100 * confident / total:.1f}%")
+    print(f"States visited    : {visited} / 27")
+    print(f"Saved             : rl_run_results{SUFFIX}, rl_run_q_table{SUFFIX}, baseline_run_results{SUFFIX}")
 
 
 if __name__ == "__main__":

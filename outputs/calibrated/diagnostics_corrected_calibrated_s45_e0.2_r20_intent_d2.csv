@@ -1,0 +1,2 @@
+multidim_states_seen,multidim_pairs_tried_share,multidim_agents_tried_per_state,multidim_policy_acts_share_of_states,scalar_states_seen,scalar_pairs_tried_share,scalar_agents_tried_per_state,scalar_policy_acts_share_of_states,E4_policies_differ_states,eval_rl_share_multidim,eval_rl_share_scalar,seed
+45,0.505,3.53,0.267,45,0.489,3.42,0.422,22/45,0.342,0.593,45

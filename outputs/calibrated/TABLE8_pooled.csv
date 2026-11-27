@@ -1,0 +1,9 @@
+setup,comparison,runs,positive_runs,sig_runs,pooled_delta,baseline_mean,rel_pct,r,ci95,p,pairs_tried_min,pairs_tried_max,E4_differ
+As-registered (no exploration),E2: RL vs heuristic (reward),10,7,0,0.0006,0.469,0.13,0.139,"[-0.110, +0.385]",0.2668,0.143,0.214,0/6; 0/6; 2/6; 0/6; 0/6; 0/6; 0/6; 0/6; 0/6; 0/6
+As-registered (no exploration),E4: six-component vs scalar (learning gain),10,1,0,0.0,0.0304,0.0,0.667,"[-1.000, +1.000]",0.285,0.143,0.214,0/6; 0/6; 2/6; 0/6; 0/6; 0/6; 0/6; 0/6; 0/6; 0/6
+"Intent in state, no exploration",E2: RL vs heuristic (reward),10,0,0,0.0,0.469,0.0,0.0,"[+0.000, +0.000]",,0.143,0.143,0/36; 0/36; 1/36; 0/35; 0/36; 2/36; 0/36; 0/36; 0/36; 0/36
+"Intent in state, no exploration",E4: six-component vs scalar (learning gain),10,0,0,0.0,0.0305,0.0,0.0,"[+0.000, +0.000]",,0.143,0.143,0/36; 0/36; 1/36; 0/35; 0/36; 2/36; 0/36; 0/36; 0/36; 0/36
+Exploration only,E2: RL vs heuristic (reward),10,10,2,0.0039,0.469,0.83,0.415,"[+0.197, +0.616]",0.0006,0.667,0.762,14/18; 18/18; 14/18; 14/18; 14/18; 14/18; 12/18; 14/18; 14/18; 11/18
+Exploration only,E4: six-component vs scalar (learning gain),10,6,1,0.0003,0.0304,0.99,0.23,"[-0.011, +0.448]",0.0583,0.667,0.762,14/18; 18/18; 14/18; 14/18; 14/18; 14/18; 12/18; 14/18; 14/18; 11/18
+Exploration + intent,E2: RL vs heuristic (reward),10,7,3,0.0021,0.469,0.45,0.35,"[+0.121, +0.558]",0.0041,0.548,0.643,28/36; 27/36; 27/34; 20/36; 26/36; 27/36; 16/36; 24/34; 28/36; 27/36
+Exploration + intent,E4: six-component vs scalar (learning gain),10,6,3,0.0002,0.0307,0.65,0.198,"[-0.039, +0.432]",0.1048,0.548,0.643,28/36; 27/36; 27/34; 20/36; 26/36; 27/36; 16/36; 24/34; 28/36; 27/36

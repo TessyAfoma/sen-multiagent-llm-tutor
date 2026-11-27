@@ -1,0 +1,13 @@
+experiment,group,n,metric,specialist,generic,delta,p,r,ci95,sig,rl,heuristic,multidim,scalar
+E1_sen_compliance,asd,30,sen_compliance,0.6633,0.5244,0.1389,0.0005,0.699,"[+0.381, +0.923]",True,,,,
+E1_sen_compliance,dyslexia,30,sen_compliance,0.4726,0.4002,0.0724,0.0035,0.596,"[+0.256, +0.867]",True,,,,
+E1_sen_compliance,adhd,30,sen_compliance,0.4595,0.394,0.0655,0.1499,0.301,"[-0.118, +0.643]",False,,,,
+E1_sen_compliance,ALL,90,sen_compliance,0.5318,0.4395,0.0923,0.0,0.526,"[+0.325, +0.706]",True,,,,
+E2_reward,asd,30,reward,,,0.0025,0.8712,0.037,"[-0.372, +0.437]",False,0.4691,0.4665,,
+E2_reward,dyslexia,30,reward,,,0.0023,0.5561,0.127,"[-0.290, +0.518]",False,0.4408,0.4385,,
+E2_reward,adhd,30,reward,,,0.0037,0.4771,0.153,"[-0.260, +0.544]",False,0.4349,0.4312,,
+E2_reward,ALL,90,reward,,,0.0028,0.4106,0.1,"[-0.140, +0.336]",False,0.4482,0.4454,,
+E4_learning_gain,asd,30,learning_gain,,,-0.0024,0.4724,-0.193,"[-0.687, +0.357]",False,,,0.0293,0.0317
+E4_learning_gain,dyslexia,30,learning_gain,,,0.0011,0.1823,0.455,"[-0.273, +0.923]",False,,,0.0271,0.026
+E4_learning_gain,adhd,30,learning_gain,,,0.0012,0.572,0.171,"[-0.445, +0.745]",False,,,0.0262,0.0251
+E4_learning_gain,ALL,90,learning_gain,,,-0.0,0.6858,0.071,"[-0.277, +0.404]",False,,,0.0276,0.0276

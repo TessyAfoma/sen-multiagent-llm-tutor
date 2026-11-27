@@ -1,0 +1,5 @@
+condition,rl_share,zero_gain_share,ceiling_share,final_conf,reward,learning_gain,sen_match,seed,label_draw
+E2_heuristic,0.0,0.0022,0.0,0.5474,0.4679,0.0301,0.6889,42,0
+E2_rl,1.0,0.0022,0.0,0.5457,0.4677,0.0299,0.8022,42,0
+E4_multidim,1.0,0.0022,0.0,0.5457,0.4677,0.0299,0.8022,42,0
+E4_scalar,1.0,0.0022,0.0,0.5457,0.4677,0.0299,0.8022,42,0
